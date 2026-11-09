@@ -10,19 +10,18 @@ GO
 CREATE VIEW gold.dim_customer AS (
 SELECT
 	customer_id,
-	customer_first_name,
-	customer_last_name,
+	CONCAT(customer_first_name, ' ',customer_last_name) AS customer_name,
 	gender,
 	age,
 	age_group,
 	dob,
 	email,
 	phone,
-	city,
-	state,
+	city AS customer_city,
+	state AS customer_state,
 	pinecode,
 	registration_date,
-	tier,
+	tier AS customer_tier,
 	total_orders,
 	total_spent
 FROM silver.customer_details)
@@ -41,13 +40,13 @@ SELECT
 	product_name,
 	category,
 	brand,
-	price,
+	price AS product_price,
 	discount_percent / 100 AS discount_percent,
-	discount_amount,
-	selling_amount,
+	discount_amount AS discounted_price,
+	selling_amount AS selling_price,
 	stock_quantity,
 	weight_kg,
-	avg_rating,
+	avg_rating AS product_avg_rating,
 	total_reviews
 FROM silver.product_details)
 GO
@@ -69,8 +68,8 @@ SELECT
 	order_status,
 	rating,
 	review_text,
-	city,
-	state
+	city AS order_city,
+	state AS order_state
 FROM silver.sales_details)
 GO
 
@@ -86,8 +85,8 @@ SELECT
 	order_id,
 	customer_id,
 	product_id,
-	quantity,
-	unit_price,
+	quantity AS order_quantity,
+	unit_price AS order_unit_price,
 	order_value,
 	shipping_cost,
 	coupon_code,
